@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Nikos Yousef — an ML engineer portfolio, built in public from Germany.">
+<meta name="description" content="Nikos Yousef — an ML engineer and data-science portfolio, built in public from Germany.">
 <meta name="author" content="Nikos Yousef">
-<meta property="og:title" content="Nikos Yousef — ML Engineer">
-<meta property="og:description" content="Three end-to-end machine learning projects, built in public.">
+<meta property="og:title" content="Nikos Yousef — ML Engineer & Data Scientist">
+<meta property="og:description" content="Machine learning systems and data-science research, built in public.">
 <meta property="og:type" content="website">
-<title>Nikos Yousef — ML Engineer</title>
+<title>Nikos Yousef — ML Engineer &amp; Data Scientist</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,19 +42,35 @@
   .shell { width: min(var(--max), calc(100% - 2.5rem)); margin: 0 auto; }
   .eyebrow { color: var(--green); font: 500 0.74rem/1 "DM Mono", monospace; letter-spacing: 0.07em; text-transform: uppercase; }
 
+  .layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); min-height: 100vh; }
+  .sidebar {
+    position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto;
+    display: flex; flex-direction: column; gap: 2.5rem; padding: 2.5rem 1.75rem;
+    border-right: 1px solid var(--line);
+  }
+  .mark { display: flex; align-items: center; gap: 0.65rem; font-weight: 700; letter-spacing: -0.03em; }
+  .mark:hover { text-decoration: none; }
+  .mark-badge { display: grid; place-items: center; width: 29px; height: 29px; background: var(--ink); color: var(--lime); border-radius: 8px; font: 500 0.7rem "DM Mono", monospace; }
+  .side-nav { display: flex; flex-direction: column; gap: 0.45rem; }
+  .side-nav a { display: flex; align-items: baseline; gap: 0.55rem; color: var(--muted); font: 0.8rem "DM Mono", monospace; padding: 0.15rem 0; }
+  .side-nav a:hover { color: var(--ink); text-decoration: none; }
+  .side-nav .index { color: var(--green); font-size: 0.68rem; }
+  .side-foot { margin-top: auto; display: flex; flex-direction: column; gap: 0.3rem; color: var(--muted); font: 0.7rem "DM Mono", monospace; }
+  .side-foot a { color: inherit; }
+  .main { min-width: 0; }
+  .mobile-mark { display: none; }
+
   header {
     position: sticky; top: 0; z-index: 20;
     border-bottom: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
     background: color-mix(in srgb, var(--paper) 88%, transparent);
     backdrop-filter: blur(12px);
   }
-  .nav { min-height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-  .mark { display: flex; align-items: center; gap: 0.65rem; font-weight: 700; letter-spacing: -0.03em; }
-  .mark-badge { display: grid; place-items: center; width: 29px; height: 29px; background: var(--ink); color: var(--lime); border-radius: 8px; font: 500 0.7rem "DM Mono", monospace; }
+  .nav { min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
   .nav-links { display: flex; gap: 1.25rem; font: 0.8rem "DM Mono", monospace; color: var(--muted); }
   .nav-links a:hover { color: var(--ink); text-decoration: none; }
 
-  .hero { position: relative; padding: 6.25rem 0 4.75rem; overflow: hidden; }
+  .hero { position: relative; padding: 4.75rem 0 4.25rem; overflow: hidden; }
   .hero::after {
     content: ""; position: absolute; width: 370px; height: 370px; border-radius: 50%;
     right: -135px; top: 32px; z-index: -1; background: var(--lime); opacity: 0.72;
@@ -98,6 +114,9 @@
   .repo-link { color: var(--blue); font: 500 0.78rem "DM Mono", monospace; white-space: nowrap; }
   .project-status { align-self: start; color: var(--green); font: 0.68rem "DM Mono", monospace; white-space: nowrap; }
   .project-status::before { content: "●"; margin-right: 0.35rem; font-size: 0.58rem; }
+  .project-status.planned { color: var(--muted); }
+  .project-status.paper { color: var(--blue); }
+  .repo-link.muted { color: var(--muted); }
 
   .skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem 3rem; }
   .skill-row { padding: 0.9rem 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 1rem; }
@@ -111,6 +130,9 @@
 
   footer { display: flex; justify-content: space-between; gap: 1rem; padding: 1.7rem 0 3rem; color: var(--muted); font: 0.72rem "DM Mono", monospace; }
   @media (max-width: 720px) {
+    .layout { display: block; }
+    .sidebar { display: none; }
+    .mobile-mark { display: flex; }
     .hero { padding: 4.2rem 0 3.5rem; }
     .hero-grid, .now, .contact { grid-template-columns: 1fr; }
     .hero::after { width: 260px; height: 260px; right: -130px; top: 14px; }
@@ -131,24 +153,41 @@
 </style>
 </head>
 <body>
+<div class="layout">
+<aside class="sidebar">
+  <a class="mark" href="#top" aria-label="Nikos Yousef home"><span class="mark-badge">NY</span><span>Nikos Yousef</span></a>
+  <nav class="side-nav" aria-label="Sidebar navigation">
+    <a href="#top"><span class="index">00</span>About</a>
+    <a href="#work"><span class="index">01</span>Work</a>
+    <a href="#research"><span class="index">02</span>Research</a>
+    <a href="#stack"><span class="index">03</span>Stack</a>
+    <a href="#contact"><span class="index">04</span>Contact</a>
+  </nav>
+  <div class="side-foot">
+    <a href="https://github.com/NikosBY">GitHub ↗</a>
+    <a href="https://de.linkedin.com/in/nikos-yousef-806706186">LinkedIn ↗</a>
+    <a href="https://huggingface.co/NikosBY">Hugging Face ↗</a>
+  </div>
+</aside>
+
+<main class="main" id="top">
 <header>
   <div class="shell nav">
-    <a class="mark" href="#top" aria-label="Nikos Yousef home"><span class="mark-badge">NY</span><span>Nikos Yousef</span></a>
+    <a class="mark mobile-mark" href="#top" aria-label="Nikos Yousef home"><span class="mark-badge">NY</span><span>Nikos Yousef</span></a>
     <nav class="nav-links" aria-label="Primary navigation">
       <a href="#work">Work</a>
+      <a href="#research">Research</a>
       <a href="#stack">Stack</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
 </header>
-
-<main id="top">
   <div class="shell hero">
     <div class="hero-grid">
       <div>
         <div class="eyebrow">Portfolio / 2026 / Germany</div>
         <h1>Learning in public.<br>Building things that work.</h1>
-        <p class="intro">I'm Nikos, an aspiring machine learning engineer building a practical portfolio from scratch: computer vision, LLM systems, and production-minded ML.</p>
+        <p class="intro">I'm Nikos, an aspiring ML engineer and data scientist building a practical portfolio in public: end-to-end machine learning systems and refactored statistics &amp; research work.</p>
         <div class="hero-actions">
           <a class="button dark" href="#work">See the work <span>↓</span></a>
           <a class="button light" href="https://github.com/NikosBY">GitHub ↗</a>
@@ -168,14 +207,14 @@
       <div class="now-list">
         <div class="now-item"><time>01 / 03</time><p>Each project starts with a real problem, then covers data, modeling, evaluation, and deployment.</p></div>
         <div class="now-item"><time>02 / 03</time><p>Code, decisions, and limitations stay public. The goal is visible progress, not a polished illusion.</p></div>
-        <div class="now-item"><time>03 / 03</time><p>I'm focusing on skills relevant to ML engineering roles in Germany: Python, PyTorch, LLMs, APIs, Docker, and CI.</p></div>
+        <div class="now-item"><time>03 / 03</time><p>The work spans ML engineering (Python, PyTorch, LLMs, APIs, Docker, CI) and data science (statistics, reproducibility), all aimed at roles in Germany.</p></div>
       </div>
     </div>
   </section>
 
   <section id="work">
     <div class="section-top">
-      <div><div class="eyebrow">The portfolio</div><h2>Three systems, end to end.</h2></div>
+      <div><div class="eyebrow">The portfolio · ML engineering</div><h2>Three systems, end to end.</h2></div>
       <p class="section-note">Work in progress by design. Each card links to the repository, where the implementation and progress live.</p>
     </div>
     <div class="projects">
@@ -209,6 +248,60 @@
     </div>
   </section>
 
+  <section id="research">
+    <div class="section-top">
+      <div><div class="eyebrow">Academic work · M.Sc. Data Science</div><h2>Statistics &amp; research.</h2></div>
+      <p class="section-note">Refactored coursework and papers, each with the original report, the data (or how to fetch it), and a note on what still reproduces. Published work is marked; what's planned is shown too.</p>
+    </div>
+    <div class="projects">
+      <article class="project">
+        <div class="number">R1</div>
+        <div>
+          <h3>Cheating Detection in Chess</h3>
+          <p>A Monte Carlo framework that flags engine-assisted play from per-game move accuracy: a Stockfish UCI wrapper, a synthetic "cheater" model, and a bootstrap null with z-score and empirical p-value. TU Dortmund Monte Carlo final project.</p>
+        </div>
+        <div class="project-status">published</div>
+        <div class="project-footer"><div class="chips"><span class="chip">Monte Carlo</span><span class="chip">Stockfish / UCI</span><span class="chip">statsmodels</span><span class="chip">chess</span><span class="chip">hypothesis testing</span></div><a class="repo-link" href="https://github.com/NikosBY/chess-cheating-detection">View repository ↗</a></div>
+      </article>
+      <article class="project">
+        <div class="number">R2</div>
+        <div>
+          <h3>Eye-Tracking: Age &amp; Viewing-Time Effects</h3>
+          <p>Analysis of the NEMO 2023 eye-tracking study: a quadratic age → duration model with a Wald test, and onset → duration patterns with per-participant trend clustering. The onset effect reproduces on current data; the original age U-shape does not, and the repo reports that honestly.</p>
+        </div>
+        <div class="project-status">published</div>
+        <div class="project-footer"><div class="chips"><span class="chip">statsmodels</span><span class="chip">GLM</span><span class="chip">Wald test</span><span class="chip">scipy</span><span class="chip">reproducibility</span></div><a class="repo-link" href="https://github.com/NikosBY/eye-tracking-case-study">View repository ↗</a></div>
+      </article>
+      <article class="project">
+        <div class="number">R3</div>
+        <div>
+          <h3>Normalizing Flow-based Anomaly Detection</h3>
+          <p>A research paper on semi-supervised industrial defect detection with normalizing flows: fully-convolutional cross-scale flows (CS-Flow) and DifferNet, benchmarked on MVTec AD. Paper and slides from the Modern Approaches to Anomaly Detection seminar.</p>
+        </div>
+        <div class="project-status">paper</div>
+        <div class="project-footer"><div class="chips"><span class="chip">normalizing flows</span><span class="chip">CS-Flow</span><span class="chip">DifferNet</span><span class="chip">anomaly detection</span><span class="chip">MVTec AD</span></div><a class="repo-link" href="/MATAD-normalizing-flows-anomaly-detection.pdf">Read the paper ↗</a></div>
+      </article>
+      <article class="project">
+        <div class="number">R4</div>
+        <div>
+          <h3>World Value Survey: Sense of Control</h3>
+          <p>Planned. Ordinal probit (POLP) and GAM models plus statistical network analysis with greedy modularity, on the World Value Survey data. Next in the academic track.</p>
+        </div>
+        <div class="project-status planned">planned</div>
+        <div class="project-footer"><div class="chips"><span class="chip">ordinal probit</span><span class="chip">GAM</span><span class="chip">network analysis</span><span class="chip">Python</span></div><a class="repo-link muted" href="https://github.com/NikosBY">Coming soon</a></div>
+      </article>
+      <article class="project">
+        <div class="number">R5</div>
+        <div>
+          <h3>Introductory Case Studies</h3>
+          <p>Planned. A compact set of descriptive analyses — the World Happiness Report, K-distribution comparisons with ANOVA, and aspirin contingency tables — published together as a group-project collection.</p>
+        </div>
+        <div class="project-status planned">planned</div>
+        <div class="project-footer"><div class="chips"><span class="chip">descriptive stats</span><span class="chip">ANOVA</span><span class="chip">contingency tables</span><span class="chip">Python</span></div><a class="repo-link muted" href="https://github.com/NikosBY">Coming soon</a></div>
+      </article>
+    </div>
+  </section>
+
   <section id="stack">
     <div class="section-top">
       <div><div class="eyebrow">Working toolkit</div><h2>Tools I am using now.</h2></div>
@@ -219,6 +312,7 @@
       <div class="skill-row"><span>Deep learning</span><span>PyTorch</span></div>
       <div class="skill-row"><span>LLM systems</span><span>Transformers · RAG · LoRA</span></div>
       <div class="skill-row"><span>Classical ML</span><span>XGBoost · scikit-learn</span></div>
+      <div class="skill-row"><span>Statistics</span><span>statsmodels · scipy · Monte Carlo</span></div>
       <div class="skill-row"><span>Serving</span><span>FastAPI · Gradio</span></div>
       <div class="skill-row"><span>Shipping</span><span>Docker · GitHub Actions · uv</span></div>
     </div>
@@ -230,8 +324,8 @@
       <div class="contact-links"><a class="button dark" href="mailto:nikosyousef1997@gmail.com">Email me ↗</a><a class="button light" href="https://de.linkedin.com/in/nikos-yousef-806706186">LinkedIn ↗</a><a class="button light" href="https://github.com/NikosBY">GitHub ↗</a></div>
     </div>
   </section>
+  <footer class="shell"><span>© 2026 Nikos Yousef</span><span>Built by hand · updated as I learn</span></footer>
 </main>
-
-<footer class="shell"><span>© 2026 Nikos Yousef</span><span>Built by hand · updated as I learn</span></footer>
+</div>
 </body>
 </html>

@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Nikos Yousef — an ML engineer and data-science portfolio, built in public from Germany.">
+<meta name="description" content="Nikos Yousef — M.Sc. data scientist building machine learning and statistics projects in public: reproducible, tested, CI-checked Python packages, from Germany.">
 <meta name="author" content="Nikos Yousef">
-<meta property="og:title" content="Nikos Yousef — ML Engineer & Data Scientist">
-<meta property="og:description" content="Machine learning systems and data-science research, built in public.">
+<meta property="og:title" content="Nikos Yousef — Data Science &amp; Machine Learning">
+<meta property="og:description" content="Reproducible ML and statistics projects, built in public.">
 <meta property="og:type" content="website">
-<title>Nikos Yousef — ML Engineer &amp; Data Scientist</title>
+<title>Nikos Yousef — Data Science &amp; Machine Learning</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -70,16 +70,18 @@
   .nav-links { display: flex; gap: 1.25rem; font: 0.8rem "DM Mono", monospace; color: var(--muted); }
   .nav-links a:hover { color: var(--ink); text-decoration: none; }
 
-  .hero { position: relative; padding: 4.75rem 0 4.25rem; overflow: hidden; }
+  .hero { position: relative; padding: 4.75rem 0 3rem; overflow: hidden; }
   .hero::after {
     content: ""; position: absolute; width: 370px; height: 370px; border-radius: 50%;
     right: -135px; top: 32px; z-index: -1; background: var(--lime); opacity: 0.72;
     filter: blur(1px);
   }
-  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); }
   h1 { margin: 0.8rem 0 1.2rem; max-width: 760px; font-size: clamp(3rem, 7vw, 5.7rem); line-height: 0.94; letter-spacing: -0.07em; }
   .intro { max-width: 650px; margin: 0; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.25rem); }
   .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+  .stats { display: flex; flex-wrap: wrap; gap: 2rem; margin-top: 2.25rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  .stat b { display: block; font-size: 1.7rem; letter-spacing: -0.05em; }
+  .stat span { color: var(--muted); font: 0.72rem "DM Mono", monospace; }
   .button {
     display: inline-flex; align-items: center; gap: 0.5rem; min-height: 42px; padding: 0.55rem 0.9rem;
     border: 1px solid var(--ink); border-radius: 7px; font: 500 0.8rem "DM Mono", monospace;
@@ -89,14 +91,14 @@
   .button.dark { background: var(--ink); color: #fff; }
   .button.light { background: transparent; }
 
-  section { padding: 5rem 0; border-top: 1px solid var(--line); }
+  section { padding: 4.5rem 0; border-top: 1px solid var(--line); }
   .section-top { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 2.1rem; }
   .section-top h2 { margin: 0; font-size: clamp(1.7rem, 3vw, 2.35rem); letter-spacing: -0.05em; }
   .section-note { max-width: 510px; margin: 0; color: var(--muted); }
 
   .now { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 1.5rem; }
   .now-statement { padding: 1.65rem; background: var(--green); color: #fff; border-radius: 12px; }
-  .now-statement h2 { margin: 0.8rem 0 0; font-size: 1.75rem; line-height: 1.1; letter-spacing: -0.05em; }
+  .now-statement h2 { margin: 0.8rem 0 0; font-size: 1.6rem; line-height: 1.15; letter-spacing: -0.05em; }
   .now-list { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
   .now-item { display: grid; grid-template-columns: 88px 1fr; gap: 1rem; padding: 1.1rem 1.2rem; background: var(--card); }
   .now-item time { padding-top: 0.12rem; color: var(--green); font: 0.73rem "DM Mono", monospace; }
@@ -115,6 +117,7 @@
   .project-status { align-self: start; color: var(--green); font: 0.68rem "DM Mono", monospace; white-space: nowrap; }
   .project-status::before { content: "●"; margin-right: 0.35rem; font-size: 0.58rem; }
   .project-status.planned { color: var(--muted); }
+  .project-status.planned::before { content: "○"; }
   .project-status.paper { color: var(--blue); }
   .repo-link.muted { color: var(--muted); }
 
@@ -157,9 +160,9 @@
 <aside class="sidebar">
   <a class="mark" href="#top" aria-label="Nikos Yousef home"><span class="mark-badge">NY</span><span>Nikos Yousef</span></a>
   <nav class="side-nav" aria-label="Sidebar navigation">
-    <a href="#top"><span class="index">00</span>About</a>
-    <a href="#work"><span class="index">01</span>Work</a>
-    <a href="#research"><span class="index">02</span>Research</a>
+    <a href="#top"><span class="index">00</span>Principles</a>
+    <a href="#work"><span class="index">01</span>Published work</a>
+    <a href="#building"><span class="index">02</span>In progress</a>
     <a href="#stack"><span class="index">03</span>Stack</a>
     <a href="#contact"><span class="index">04</span>Contact</a>
   </nav>
@@ -175,25 +178,27 @@
   <div class="shell nav">
     <a class="mark mobile-mark" href="#top" aria-label="Nikos Yousef home"><span class="mark-badge">NY</span><span>Nikos Yousef</span></a>
     <nav class="nav-links" aria-label="Primary navigation">
-      <a href="#work">Work</a>
-      <a href="#research">Research</a>
+      <a href="#work">Published</a>
+      <a href="#building">In progress</a>
       <a href="#stack">Stack</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
 </header>
   <div class="shell hero">
-    <div class="hero-grid">
-      <div>
-        <div class="eyebrow">Portfolio / 2026 / Germany</div>
-        <h1>Learning in public.<br>Building things that work.</h1>
-        <p class="intro">I'm Nikos, an aspiring ML engineer and data scientist building a practical portfolio in public: end-to-end machine learning systems and refactored statistics &amp; research work.</p>
-        <div class="hero-actions">
-          <a class="button dark" href="#work">See the work <span>↓</span></a>
-          <a class="button light" href="https://github.com/NikosBY">GitHub ↗</a>
-          <a class="button light" href="https://de.linkedin.com/in/nikos-yousef-806706186">LinkedIn ↗</a>
-          <a class="button light" href="https://huggingface.co/NikosBY">Hugging Face ↗</a>
-        </div>
+    <div>
+      <div class="eyebrow">Portfolio / 2026 / Germany</div>
+      <h1>Reproducible by design.</h1>
+      <p class="intro">I'm Nikos, an M.Sc. data scientist in Germany. I build machine learning and statistics projects in public as tested, CI-checked Python packages — with the data, the code, and an honest account of what reproduces and what doesn't.</p>
+      <div class="hero-actions">
+        <a class="button dark" href="#work">Published work <span>↓</span></a>
+        <a class="button light" href="https://github.com/NikosBY">GitHub ↗</a>
+        <a class="button light" href="https://de.linkedin.com/in/nikos-yousef-806706186">LinkedIn ↗</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>6</b><span>published projects</span></div>
+        <div class="stat"><b>5</b><span>papers &amp; reports</span></div>
+        <div class="stat"><b>100%</b><span>tested · CI on every push</span></div>
       </div>
     </div>
   </div>
@@ -201,103 +206,103 @@
   <section>
     <div class="now">
       <div class="now-statement">
-        <div class="eyebrow" style="color: var(--lime)">Why this site exists</div>
-        <h2>Not a collection of tutorials — a record of work I can explain.</h2>
+        <div class="eyebrow" style="color: var(--lime)">How this portfolio works</div>
+        <h2>Every project is a small, testable package — not a tutorial notebook.</h2>
       </div>
       <div class="now-list">
-        <div class="now-item"><time>01 / 03</time><p>Each project starts with a real problem, then covers data, modeling, evaluation, and deployment.</p></div>
-        <div class="now-item"><time>02 / 03</time><p>Code, decisions, and limitations stay public. The goal is visible progress, not a polished illusion.</p></div>
-        <div class="now-item"><time>03 / 03</time><p>The work spans ML engineering (Python, PyTorch, LLMs, APIs, Docker, CI) and data science (statistics, reproducibility), all aimed at roles in Germany.</p></div>
+        <div class="now-item"><time>01</time><p>Each analysis starts as a real problem, then becomes a Python package: one module per concern, a CLI, and functions that return plain JSON-serialisable results.</p></div>
+        <div class="now-item"><time>02</time><p>Headline numbers are re-run on current public data and checked against the original report. Where a result doesn't reproduce, the repo says so — and why.</p></div>
+        <div class="now-item"><time>03</time><p>Everything is public and verifiable: tests on committed or synthetic data, lint and CI on every push, original notebooks and reports kept alongside the refactor.</p></div>
       </div>
     </div>
   </section>
 
   <section id="work">
     <div class="section-top">
-      <div><div class="eyebrow">The portfolio · ML engineering</div><h2>Three systems, end to end.</h2></div>
-      <p class="section-note">Work in progress by design. Each card links to the repository, where the implementation and progress live.</p>
+      <div><div class="eyebrow">Published · 2025 – 2026</div><h2>Work that ships as code.</h2></div>
+      <p class="section-note">M.Sc. Data Science (TU Dortmund) final projects, case studies, and a working ML baseline. Each repository contains the implementation, its tests, and the original report.</p>
     </div>
     <div class="projects">
       <article class="project">
         <div class="number">01</div>
         <div>
-          <h3>Road Object Detection</h3>
-          <p>A computer vision pipeline for cars, pedestrians, cyclists, and traffic lights. The focus is not only detection quality, but also exporting and benchmarking inference for edge-style deployment.</p>
+          <h3>Cheating Detection in Chess</h3>
+          <p>Monte Carlo framework for flagging engine-assisted play from per-game move accuracy: a Stockfish UCI wrapper, a synthetic "cheater" model, and a bootstrap null with z-score and empirical p-value. TU Dortmund Monte Carlo final project, extended into a testable package.</p>
         </div>
-        <div class="project-status">building</div>
-        <div class="project-footer"><div class="chips"><span class="chip">PyTorch</span><span class="chip">YOLOv8</span><span class="chip">ONNX</span><span class="chip">TensorRT</span><span class="chip">FastAPI</span></div><a class="repo-link" href="https://github.com/NikosBY/cv-object-detection">View repository ↗</a></div>
+        <div class="project-status">published</div>
+        <div class="project-footer"><div class="chips"><span class="chip">Monte Carlo</span><span class="chip">Stockfish / UCI</span><span class="chip">statsmodels</span><span class="chip">hypothesis testing</span></div><a class="repo-link" href="https://github.com/NikosBY/chess-cheating-detection">View repository ↗</a></div>
       </article>
       <article class="project">
         <div class="number">02</div>
-        <div>
-          <h3>German RAG Assistant</h3>
-          <p>A German-language question-answering system that retrieves sources before answering. I will measure retrieval recall, faithfulness, and answer relevance rather than relying on a demo alone.</p>
-        </div>
-        <div class="project-status">building</div>
-        <div class="project-footer"><div class="chips"><span class="chip">RAG</span><span class="chip">Qdrant</span><span class="chip">LlamaIndex</span><span class="chip">LoRA</span><span class="chip">RAGAS</span></div><a class="repo-link" href="https://github.com/NikosBY/llm-rag">View repository ↗</a></div>
-      </article>
-      <article class="project">
-        <div class="number">03</div>
-        <div>
-          <h3>Credit Risk Scoring</h3>
-          <p>A production-shaped tabular ML project built around German credit data: model comparison, calibrated probabilities, explainability, fairness checks, and a Dockerized API.</p>
-        </div>
-        <div class="project-status">building</div>
-        <div class="project-footer"><div class="chips"><span class="chip">XGBoost</span><span class="chip">scikit-learn</span><span class="chip">SHAP</span><span class="chip">FastAPI</span><span class="chip">Docker</span></div><a class="repo-link" href="https://github.com/NikosBY/tabular-credit-scoring">View repository ↗</a></div>
-      </article>
-    </div>
-  </section>
-
-  <section id="research">
-    <div class="section-top">
-      <div><div class="eyebrow">Academic work · M.Sc. Data Science</div><h2>Statistics &amp; research.</h2></div>
-      <p class="section-note">Refactored coursework and papers, each with the original report, the data (or how to fetch it), and a note on what still reproduces. Published work is marked; what's planned is shown too.</p>
-    </div>
-    <div class="projects">
-      <article class="project">
-        <div class="number">R1</div>
-        <div>
-          <h3>Cheating Detection in Chess</h3>
-          <p>A Monte Carlo framework that flags engine-assisted play from per-game move accuracy: a Stockfish UCI wrapper, a synthetic "cheater" model, and a bootstrap null with z-score and empirical p-value. TU Dortmund Monte Carlo final project.</p>
-        </div>
-        <div class="project-status">published</div>
-        <div class="project-footer"><div class="chips"><span class="chip">Monte Carlo</span><span class="chip">Stockfish / UCI</span><span class="chip">statsmodels</span><span class="chip">chess</span><span class="chip">hypothesis testing</span></div><a class="repo-link" href="https://github.com/NikosBY/chess-cheating-detection">View repository ↗</a></div>
-      </article>
-      <article class="project">
-        <div class="number">R2</div>
         <div>
           <h3>Eye-Tracking: Age &amp; Viewing-Time Effects</h3>
           <p>Analysis of the NEMO 2023 eye-tracking study: a quadratic age → duration model with a Wald test, and onset → duration patterns with per-participant trend clustering. The onset effect reproduces on current data; the original age U-shape does not, and the repo reports that honestly.</p>
         </div>
         <div class="project-status">published</div>
-        <div class="project-footer"><div class="chips"><span class="chip">statsmodels</span><span class="chip">GLM</span><span class="chip">Wald test</span><span class="chip">scipy</span><span class="chip">reproducibility</span></div><a class="repo-link" href="https://github.com/NikosBY/eye-tracking-case-study">View repository ↗</a></div>
+        <div class="project-footer"><div class="chips"><span class="chip">statsmodels</span><span class="chip">GLM</span><span class="chip">Wald test</span><span class="chip">scipy</span></div><a class="repo-link" href="https://github.com/NikosBY/eye-tracking-case-study">View repository ↗</a></div>
       </article>
       <article class="project">
-        <div class="number">R3</div>
-        <div>
-          <h3>Normalizing Flow-based Anomaly Detection</h3>
-          <p>A research paper on semi-supervised industrial defect detection with normalizing flows: fully-convolutional cross-scale flows (CS-Flow) and DifferNet, benchmarked on MVTec AD. Paper and slides from the Modern Approaches to Anomaly Detection seminar.</p>
-        </div>
-        <div class="project-status">paper</div>
-        <div class="project-footer"><div class="chips"><span class="chip">normalizing flows</span><span class="chip">CS-Flow</span><span class="chip">DifferNet</span><span class="chip">anomaly detection</span><span class="chip">MVTec AD</span></div><a class="repo-link" href="/MATAD-normalizing-flows-anomaly-detection.pdf">Read the paper ↗</a></div>
-      </article>
-      <article class="project">
-        <div class="number">R4</div>
+        <div class="number">03</div>
         <div>
           <h3>World Value Survey: Sense of Control</h3>
-          <p>WVS Wave 7 (66 countries): ordered-probit models of sense of control vs work/leisure attitudes, country comparison (Kruskal–Wallis + Dunn), and a country network of work-attitude similarity (Wasserstein + greedy modularity) compared against GDP per capita. Most findings reproduce on the current v6.0 data; the report's POLP goodness-of-fit figures are re-examined honestly.</p>
+          <p>WVS Wave 7, 66 countries: ordered-probit models of sense of control vs work/leisure attitudes, Kruskal–Wallis and Dunn's country comparisons, and a country network of work-attitude similarity (Wasserstein distance + greedy modularity) compared against GDP per capita.</p>
         </div>
         <div class="project-status">published</div>
-        <div class="project-footer"><div class="chips"><span class="chip">ordinal probit</span><span class="chip">Kruskal–Wallis</span><span class="chip">network analysis</span><span class="chip">modularity</span><span class="chip">reproducibility</span></div><a class="repo-link" href="https://github.com/NikosBY/world-values-survey">View repository ↗</a></div>
+        <div class="project-footer"><div class="chips"><span class="chip">ordinal probit</span><span class="chip">Kruskal–Wallis</span><span class="chip">network analysis</span><span class="chip">modularity</span></div><a class="repo-link" href="https://github.com/NikosBY/world-values-survey">View repository ↗</a></div>
       </article>
       <article class="project">
-        <div class="number">R5</div>
+        <div class="number">04</div>
         <div>
-          <h3>Introductory Case Studies</h3>
-          <p>Three compact statistics analyses as a group-project collection: a World Happiness Report exploration (Life Ladder, correlations, Gini/Lorenz, top/bottom-country comparisons), one-way ANOVA + Tukey HSD of ant counts across sandwich factors, and aspirin-trial contingency tables (risk/odds ratios, chi-square). All data committed; the numbers reproduce the reports, with two notebook inconsistencies flagged honestly.</p>
+          <h3>German Credit Risk Baseline</h3>
+          <p>End-to-end tabular ML baseline on the UCI German Credit benchmark (via OpenML): a scikit-learn pipeline with leakage-safe imputation and encoding, a class-weighted logistic-regression classifier, and held-out ROC-AUC, average precision, and Brier evaluation. A clean, reproducible starting point for the fairness and calibration work planned next.</p>
         </div>
         <div class="project-status">published</div>
-        <div class="project-footer"><div class="chips"><span class="chip">descriptive stats</span><span class="chip">Gini / Lorenz</span><span class="chip">ANOVA</span><span class="chip">contingency tables</span><span class="chip">reproducibility</span></div><a class="repo-link" href="https://github.com/NikosBY/intro-case-studies">View repository ↗</a></div>
+        <div class="project-footer"><div class="chips"><span class="chip">scikit-learn</span><span class="chip">XGBoost</span><span class="chip">ROC-AUC · Brier</span><span class="chip">leakage-safe pipelines</span></div><a class="repo-link" href="https://github.com/NikosBY/tabular-credit-scoring">View repository ↗</a></div>
+      </article>
+      <article class="project">
+        <div class="number">05</div>
+        <div>
+          <h3>Normalizing-Flow Anomaly Detection</h3>
+          <p>Seminar paper on semi-supervised industrial defect detection with normalizing flows: fully-convolutional cross-scale flows (CS-Flow) and DifferNet, benchmarked on MVTec AD. From the Modern Approaches to Anomaly Detection seminar.</p>
+        </div>
+        <div class="project-status paper">paper</div>
+        <div class="project-footer"><div class="chips"><span class="chip">normalizing flows</span><span class="chip">CS-Flow</span><span class="chip">DifferNet</span><span class="chip">MVTec AD</span></div><a class="repo-link" href="/MATAD-normalizing-flows-anomaly-detection.pdf">Read the paper ↗</a></div>
+      </article>
+      <article class="project">
+        <div class="number">06</div>
+        <div>
+          <h3>Introductory Case Studies</h3>
+          <p>Three compact statistics analyses as a group-project collection: a World Happiness Report exploration (Life Ladder, correlations, Gini/Lorenz), one-way ANOVA + Tukey HSD of ant counts across sandwich factors, and aspirin-trial contingency tables (risk/odds ratios, chi-square). All data committed; two notebook inconsistencies flagged and corrected honestly.</p>
+        </div>
+        <div class="project-status">published</div>
+        <div class="project-footer"><div class="chips"><span class="chip">descriptive stats</span><span class="chip">Gini / Lorenz</span><span class="chip">ANOVA</span><span class="chip">contingency tables</span></div><a class="repo-link" href="https://github.com/NikosBY/intro-case-studies">View repository ↗</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="building">
+    <div class="section-top">
+      <div><div class="eyebrow">In progress · 2026</div><h2>What I'm building next.</h2></div>
+      <p class="section-note">Two ML-engineering projects are scaffolded, tested, and being built in public. Status is honest — they link to the repository so you can see exactly where each one stands.</p>
+    </div>
+    <div class="projects">
+      <article class="project">
+        <div class="number">M1</div>
+        <div>
+          <h3>Road Object Detection</h3>
+          <p>A computer vision pipeline for cars, pedestrians, cyclists, and traffic lights: fine-tuned detection on street imagery, exported and benchmarked inference (ONNX / TensorRT), served with FastAPI + Gradio. Training and deployment in progress.</p>
+        </div>
+        <div class="project-status planned">building</div>
+        <div class="project-footer"><div class="chips"><span class="chip">PyTorch</span><span class="chip">YOLOv8</span><span class="chip">ONNX</span><span class="chip">TensorRT</span><span class="chip">FastAPI</span></div><a class="repo-link" href="https://github.com/NikosBY/cv-object-detection">View repository ↗</a></div>
+      </article>
+      <article class="project">
+        <div class="number">M2</div>
+        <div>
+          <h3>German RAG Assistant</h3>
+          <p>A German-language question-answering system that retrieves sources before answering, with LoRA fine-tuning of Qwen2.5-1.5B and proper evaluation — retrieval recall, faithfulness, and answer relevance — rather than a demo alone. Served as a Gradio Space. Pipeline and evaluation in progress.</p>
+        </div>
+        <div class="project-status planned">building</div>
+        <div class="project-footer"><div class="chips"><span class="chip">RAG</span><span class="chip">Qdrant</span><span class="chip">LlamaIndex</span><span class="chip">LoRA</span><span class="chip">RAGAS</span></div><a class="repo-link" href="https://github.com/NikosBY/llm-rag">View repository ↗</a></div>
       </article>
     </div>
   </section>
@@ -305,22 +310,22 @@
   <section id="stack">
     <div class="section-top">
       <div><div class="eyebrow">Working toolkit</div><h2>Tools I am using now.</h2></div>
-      <p class="section-note">These are not keyword lists; they are the tools used to build the projects on this page.</p>
+      <p class="section-note">Not a keyword list — these are the tools the projects on this page are built with.</p>
     </div>
     <div class="skills">
       <div class="skill-row"><span>Language</span><span>Python</span></div>
+      <div class="skill-row"><span>Classical ML</span><span>scikit-learn · XGBoost</span></div>
       <div class="skill-row"><span>Deep learning</span><span>PyTorch</span></div>
-      <div class="skill-row"><span>LLM systems</span><span>Transformers · RAG · LoRA</span></div>
-      <div class="skill-row"><span>Classical ML</span><span>XGBoost · scikit-learn</span></div>
+      <div class="skill-row"><span>LLM systems</span><span>RAG · LoRA · Qdrant</span></div>
       <div class="skill-row"><span>Statistics</span><span>statsmodels · scipy · Monte Carlo</span></div>
-      <div class="skill-row"><span>Serving</span><span>FastAPI · Gradio</span></div>
-      <div class="skill-row"><span>Shipping</span><span>Docker · GitHub Actions · uv</span></div>
+      <div class="skill-row"><span>Shipping</span><span>FastAPI · Gradio · Docker</span></div>
+      <div class="skill-row"><span>Reproducibility</span><span>uv · pytest · ruff · GitHub Actions</span></div>
     </div>
   </section>
 
   <section id="contact">
     <div class="contact">
-      <div><h2>Let's talk.</h2><p>I'm open to machine learning and AI engineering opportunities in Germany. The easiest way to reach me is email.</p></div>
+      <div><h2>Let's talk.</h2><p>I'm open to data science and ML engineering opportunities in Germany. The easiest way to reach me is email.</p></div>
       <div class="contact-links"><a class="button dark" href="mailto:nikosyousef1997@gmail.com">Email me ↗</a><a class="button light" href="https://de.linkedin.com/in/nikos-yousef-806706186">LinkedIn ↗</a><a class="button light" href="https://github.com/NikosBY">GitHub ↗</a></div>
     </div>
   </section>

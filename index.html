@@ -15,246 +15,417 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --paper: #f6f3ec;
-    --ink: #211d17;
-    --muted: #6d655a;
-    --faint: #8b8275;
-    --line: #e2dccf;
-    --accent: #8f3b2a;
-    --accent-hover: #6e2b1d;
+    --paper: #f3efe5;
+    --paper-2: #ebe4d3;
+    --ink: #211c15;
+    --muted: #6f6656;
+    --faint: #978c79;
+    --line: #d9d1bd;
+    --accent: #a03a20;
+    --accent-deep: #7c2c16;
     --serif: "Newsreader", Georgia, "Times New Roman", serif;
     --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
   }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+  html { scroll-behavior: smooth; }
   body {
     margin: 0;
-    background: var(--paper);
+    background-color: var(--paper);
+    background-image: radial-gradient(color-mix(in srgb, var(--ink) 7%, transparent) 1px, transparent 1px);
+    background-size: 26px 26px;
     color: var(--ink);
     font-family: var(--serif);
     font-size: 17px;
-    line-height: 1.65;
+    line-height: 1.6;
     font-optical-sizing: auto;
     -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
   }
-  ::selection { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+  /* the spine */
+  body::before {
+    content: "";
+    display: block;
+    height: 5px;
+    background: linear-gradient(90deg, var(--accent) 0 38%, var(--ink) 38% 100%);
+  }
+  ::selection { background: color-mix(in srgb, var(--accent) 24%, transparent); }
   a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 1px; }
-
-  .page { max-width: 42rem; margin: 0 auto; padding: clamp(2.5rem, 7vw, 4.5rem) 1.4rem 4rem; }
-
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .mono { font-family: var(--mono); }
 
-  /* ---- masthead ---- */
-  .masthead { margin-bottom: clamp(2.5rem, 6vw, 4rem); }
-  .name {
-    margin: 0;
-    font-size: clamp(2.1rem, 6vw, 2.75rem);
-    font-weight: 500;
-    line-height: 1.05;
-    letter-spacing: -0.015em;
-  }
-  .masthead .rule { border: 0; border-top: 1px solid var(--line); margin: 1.15rem 0; }
-  .tagline {
-    margin: 0;
-    max-width: 33ch;
-    font-size: 1.18rem;
-    font-style: italic;
-    font-weight: 400;
-    color: var(--ink);
-  }
-  .currently {
-    margin: 1rem 0 0;
-    font-family: var(--mono);
-    font-size: 0.74rem;
-    letter-spacing: 0.01em;
-    color: var(--faint);
-  }
-  .currently b { color: var(--muted); font-weight: 500; }
-  .menu {
+  .sheet { max-width: 1240px; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 3.5rem); }
+
+  /* ---------------- masthead ---------------- */
+  .topline {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem 1.15rem;
-    margin: 1.5rem 0 0;
-    padding-top: 1rem;
-    border-top: 1px solid var(--line);
-    font-family: var(--mono);
-    font-size: 0.74rem;
-    letter-spacing: 0.02em;
-  }
-  .menu a { color: var(--muted); }
-  .menu a:hover { color: var(--accent); }
-
-  /* ---- sections ---- */
-  section { margin-top: clamp(2.75rem, 7vw, 4rem); }
-  .section-head { display: flex; align-items: baseline; gap: 0.75rem; }
-  .section-head h2 {
-    margin: 0;
-    font-size: 1.42rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-  }
-  .section-head .range { font-family: var(--mono); font-size: 0.72rem; color: var(--faint); }
-  .lede { margin: 0.7rem 0 1.6rem; max-width: 40ch; color: var(--muted); font-size: 1.02rem; }
-
-  /* ---- about ---- */
-  .about p { margin: 0 0 1rem; max-width: 42ch; }
-  .about p:last-child { margin-bottom: 0; }
-
-  /* ---- project list ---- */
-  .proj { padding: 1.35rem 0; border-top: 1px solid var(--line); }
-  .proj:first-of-type { border-top: 0; padding-top: 0.2rem; }
-  .proj h3 { margin: 0 0 0.4rem; font-size: 1.24rem; font-weight: 500; letter-spacing: -0.01em; }
-  .proj p { margin: 0; max-width: 44ch; color: var(--muted); font-size: 0.98rem; }
-  .proj .meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.4rem 1rem;
-    margin-top: 0.75rem;
-    font-family: var(--mono);
-    font-size: 0.71rem;
-    letter-spacing: 0.01em;
-    color: var(--faint);
-  }
-  .proj .meta .stack { color: var(--muted); }
-  .proj .meta a { margin-left: auto; white-space: nowrap; font-size: 0.73rem; }
-  @media (max-width: 520px) { .proj .meta a { margin-left: 0; flex-basis: 100%; } }
-
-  /* ---- elsewhere ---- */
-  .links { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.15rem; }
-  .links li {
-    display: flex;
-    align-items: baseline;
+    justify-content: space-between;
     gap: 1rem;
-    padding: 0.5rem 0;
-    border-top: 1px solid var(--line);
-  }
-  .links li:first-child { border-top: 0; }
-  .links .label { font-family: var(--mono); font-size: 0.72rem; color: var(--faint); min-width: 6.5rem; }
-  .links a { font-size: 1rem; color: var(--ink); }
-  .links a:hover { color: var(--accent); }
-  .links .handle { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
-
-  /* ---- colophon ---- */
-  .colophon {
-    margin-top: clamp(3rem, 8vw, 4.5rem);
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--line);
+    padding-top: 1.4rem;
     font-family: var(--mono);
-    font-size: 0.74rem;
-    line-height: 1.8;
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
     color: var(--faint);
   }
-  .colophon p { margin: 0; }
-  .colophon .sign { margin-top: 0.9rem; font-family: var(--serif); font-style: italic; font-size: 1.05rem; color: var(--muted); }
+  .topline .dot { color: var(--accent); }
+  h1 {
+    margin: 2.2rem 0 0;
+    font-size: clamp(3rem, 8vw, 5.6rem);
+    font-weight: 500;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+  }
+  h1 .amp { color: var(--accent); }
+  .double-rule { border: 0; margin: 1.3rem 0 0; border-top: 2px solid var(--ink); position: relative; }
+  .double-rule::after { content: ""; position: absolute; left: 0; right: 0; top: 4px; border-top: 1px solid var(--ink); }
+  .head-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    gap: 2rem 4rem;
+    padding: 1.8rem 0 2.4rem;
+  }
+  .tagline { margin: 0; font-size: clamp(1.15rem, 2.1vw, 1.45rem); font-style: italic; line-height: 1.4; }
+  .facts { margin: 0; display: grid; align-content: start; gap: 0.55rem; font-family: var(--mono); font-size: 0.76rem; }
+  .facts div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.9rem; padding-bottom: 0.55rem; border-bottom: 1px solid var(--line); }
+  .facts dt { color: var(--faint); }
+  .facts dd { margin: 0; color: var(--ink); }
+  .facts dd .now { color: var(--accent-deep); }
+
+  /* ---------------- body grid ---------------- */
+  .body-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 315px;
+    gap: clamp(2.5rem, 5vw, 5rem);
+    padding-bottom: 1rem;
+  }
+  section { scroll-margin-top: 2rem; }
+  section + section { margin-top: 3.75rem; }
+
+  .sec-head { display: flex; align-items: baseline; gap: 0.9rem; margin-bottom: 0.4rem; }
+  .sec-num { font-family: var(--mono); font-size: 0.85rem; color: var(--accent); }
+  .sec-head h2 { margin: 0; font-size: clamp(1.6rem, 3vw, 2rem); font-weight: 500; letter-spacing: -0.02em; }
+  .sec-head .range { margin-left: auto; font-family: var(--mono); font-size: 0.72rem; color: var(--faint); }
+  .lede { margin: 0.5rem 0 1.6rem; max-width: 56ch; color: var(--muted); }
+
+  /* ---------------- project rows (the ledger) ---------------- */
+  .row {
+    display: grid;
+    grid-template-columns: 3.25rem minmax(0, 1fr) 15.5rem;
+    gap: 0.5rem 1.75rem;
+    padding: 1.5rem 0.9rem 1.5rem 0.25rem;
+    border-top: 1px solid var(--line);
+    transition: background-color 0.15s ease;
+  }
+  .row:last-of-type { border-bottom: 1px solid var(--line); }
+  .row:hover { background: var(--paper-2); }
+  .row .num { font-family: var(--mono); font-size: 0.8rem; color: var(--faint); padding-top: 0.45rem; transition: color 0.15s ease; }
+  .row:hover .num { color: var(--accent); }
+  .row h3 { margin: 0 0 0.45rem; font-size: 1.32rem; font-weight: 500; letter-spacing: -0.015em; }
+  .row h3 a { color: var(--ink); }
+  .row h3 a:hover { color: var(--accent); text-decoration: none; }
+  .row .desc { margin: 0; max-width: 58ch; color: var(--muted); font-size: 0.97rem; }
+  .row .meta { display: flex; flex-direction: column; align-items: flex-end; text-align: right; gap: 0.3rem; font-family: var(--mono); font-size: 0.72rem; }
+  .row .meta .yr { color: var(--faint); }
+  .row .meta .st { color: var(--accent-deep); }
+  .row .meta .st.dim { color: var(--faint); }
+  .row .meta .stk { color: var(--muted); max-width: 15.5rem; line-height: 1.55; }
+  .row .meta a { font-size: 0.76rem; margin-top: 0.35rem; white-space: nowrap; }
+  .status-note { margin: 0.9rem 0 0; max-width: 60ch; font-size: 0.85rem; font-style: italic; color: var(--faint); }
+
+  /* ---------------- elsewhere ---------------- */
+  .links { margin: 0; padding: 0; list-style: none; }
+  .links li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) auto; gap: 1rem; align-items: baseline; padding: 0.7rem 0.25rem; border-top: 1px solid var(--line); }
+  .links li:last-child { border-bottom: 1px solid var(--line); }
+  .links .label { font-family: var(--mono); font-size: 0.72rem; color: var(--faint); }
+  .links a.name { font-size: 1.08rem; color: var(--ink); }
+  .links a.name:hover { color: var(--accent); }
+  .links .handle { font-family: var(--mono); font-size: 0.74rem; color: var(--muted); }
+
+  /* ---------------- margin notes (aside) ---------------- */
+  .notes { position: sticky; top: 1.5rem; display: grid; gap: 1.9rem; align-self: start; }
+  .note-block .k {
+    font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 0.7rem;
+  }
+  .note-block p { margin: 0; font-size: 0.95rem; color: var(--muted); }
+  .how { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.85rem; }
+  .how li { display: grid; grid-template-columns: 1.6rem 1fr; gap: 0.55rem; font-size: 0.92rem; color: var(--muted); }
+  .how .n { font-family: var(--mono); font-size: 0.7rem; color: var(--faint); padding-top: 0.22rem; }
+  .index { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.3rem; }
+  .index a { display: flex; gap: 0.7rem; align-items: baseline; font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
+  .index a:hover { color: var(--accent); text-decoration: none; }
+  .index .n { color: var(--faint); font-size: 0.7rem; }
+  .say-hello { border-top: 2px solid var(--ink); padding-top: 1.1rem; }
+  .say-hello p { margin: 0 0 0.55rem; font-style: italic; color: var(--ink); font-size: 1.05rem; }
+  .say-hello a { font-family: var(--mono); font-size: 0.8rem; word-break: break-all; }
+
+  /* ---------------- footer ---------------- */
+  .end {
+    margin-top: 5rem;
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .end .sheet { padding-top: 3.5rem; padding-bottom: 3rem; }
+  .end .kicker { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; color: color-mix(in srgb, var(--paper) 55%, transparent); }
+  .end h2 { margin: 1.1rem 0 1.6rem; max-width: 24ch; font-size: clamp(1.9rem, 4.5vw, 3.1rem); font-weight: 500; line-height: 1.12; letter-spacing: -0.02em; }
+  .end h2 em { color: color-mix(in srgb, #e08a5c 80%, var(--paper)); }
+  .end-mail {
+    display: inline-block;
+    font-size: clamp(1.3rem, 3.4vw, 2.1rem);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--paper);
+    border-bottom: 1px solid color-mix(in srgb, var(--paper) 40%, transparent);
+    padding-bottom: 0.2rem;
+    margin-bottom: 2.5rem;
+  }
+  .end-mail:hover { color: #e8a074; text-decoration: none; border-color: #e8a074; }
+  .end-row { display: flex; flex-wrap: wrap; gap: 0.6rem 2.25rem; font-family: var(--mono); font-size: 0.76rem; }
+  .end-row a { color: color-mix(in srgb, var(--paper) 72%, transparent); }
+  .end-row a:hover { color: var(--paper); }
+  .colophon {
+    margin-top: 2.75rem; padding-top: 1.25rem;
+    border-top: 1px solid color-mix(in srgb, var(--paper) 18%, transparent);
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem;
+    font-family: var(--mono); font-size: 0.7rem;
+    color: color-mix(in srgb, var(--paper) 45%, transparent);
+  }
+  .colophon .sign { font-family: var(--serif); font-style: italic; font-size: 0.95rem; color: color-mix(in srgb, var(--paper) 75%, transparent); }
+
+  /* ---------------- responsive ---------------- */
+  @media (max-width: 1020px) {
+    .body-grid { grid-template-columns: 1fr; }
+    .notes { position: static; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem 2.5rem; order: -1; margin-bottom: 0.5rem; }
+    .row { grid-template-columns: 2.6rem minmax(0, 1fr) 13rem; }
+  }
+  @media (max-width: 760px) {
+    .head-grid { grid-template-columns: 1fr; gap: 1.6rem; padding-bottom: 1.8rem; }
+    .row { grid-template-columns: 2.4rem minmax(0, 1fr); }
+    .row .meta { grid-column: 2; flex-direction: row; flex-wrap: wrap; align-items: baseline; text-align: left; gap: 0.35rem 1rem; margin-top: 0.4rem; }
+    .row .meta .stk { max-width: 100%; }
+    .row .meta a { margin-top: 0; }
+    .links li { grid-template-columns: 5.5rem minmax(0, 1fr); }
+    .links .handle { grid-column: 2; }
+    .topline { flex-direction: column; gap: 0.2rem; }
+  }
 </style>
 </head>
 <body>
-<div class="page" id="top">
 
-  <header class="masthead">
-    <h1 class="name">Nikos Yousef</h1>
-    <hr class="rule">
-    <p class="tagline">Data scientist working on machine learning and statistics. I build small, well-tested Python projects and keep the code, the data, and my reasoning in public.</p>
-    <p class="currently"><b>right now</b> — finishing the evaluation harness for the German RAG project</p>
-    <nav class="menu" aria-label="Sections">
-      <a href="#projects">projects</a>
-      <a href="#progress">in progress</a>
-      <a href="#elsewhere">elsewhere</a>
-    </nav>
-  </header>
+<header class="sheet" id="top">
+  <div class="topline">
+    <span>portfolio <span class="dot">—</span> m.sc. data science</span>
+    <span>dortmund / germany <span class="dot">·</span> updated 26 dec 2026</span>
+  </div>
+  <h1>Nikos Yousef<span class="amp">.</span></h1>
+  <hr class="double-rule">
+  <div class="head-grid">
+    <p class="tagline">I build machine learning and statistics projects the way a scientist would: small packages, real data, tests that run, and an honest account of what reproduces — kept in public the whole way.</p>
+    <dl class="facts">
+      <div><dt>based</dt><dd>Germany</dd></div>
+      <div><dt>degree</dt><dd>M.Sc. Data Science, TU Dortmund</dd></div>
+      <div><dt>now</dt><dd class="now">eval harness for the German RAG project</dd></div>
+      <div><dt>open to</dt><dd>DS / ML roles, Germany</dd></div>
+    </dl>
+  </div>
+</header>
 
-  <section class="about" aria-label="About">
-    <p>I did my M.Sc. in Data Science at TU Dortmund and I'm based in Germany. Most of my work sits in the overlap of machine learning and statistics — the kind of problem where being careful with the data matters more than reaching for the fanciest model.</p>
-    <p>Every project below follows the same rule: it starts as a real problem and ends as a small Python package I can actually explain. That means a command-line interface, tests that run without the network, and a CI check on every push. The original notebooks and reports stay in the repository next to the refactor.</p>
-    <p>When a number from an original report doesn't reproduce on today's data, I say so in the repo and work out why. I'd rather be accurate than impressive.</p>
-  </section>
+<div class="sheet body-grid">
+<main>
 
   <section id="projects" aria-label="Projects">
-    <div class="section-head">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
       <h2>Projects</h2>
       <span class="range">2025 – 2026</span>
     </div>
-    <p class="lede">Final projects, case studies, and a working machine-learning baseline. Each one links to its repository.</p>
+    <p class="lede">Final projects, case studies, and a working ML baseline from my degree and since. Each row links to the repository, which holds the code, the data (or how to fetch it), the tests, and the original report.</p>
 
-    <article class="proj">
-      <h3>Cheating detection in chess</h3>
-      <p>A Monte Carlo framework for spotting engine-assisted play. I score each move against Stockfish, build the null distribution by simulation, and turn the difference into a z-score and a p-value — plus a synthetic "cheater" to show what a positive case looks like. The Monte Carlo final project for my degree, refactored from one long notebook into a testable package.</p>
-      <div class="meta"><span>2026</span><span class="stack">Monte Carlo · Stockfish · statsmodels</span><a href="https://github.com/NikosBY/chess-cheating-detection">source ↗</a></div>
+    <article class="row">
+      <span class="num">01</span>
+      <div>
+        <h3><a href="https://github.com/NikosBY/chess-cheating-detection">Cheating detection in chess</a></h3>
+        <p class="desc">A Monte Carlo framework for spotting engine-assisted play. Each move is scored against Stockfish, the null distribution is built by simulation, and the difference becomes a z-score and a p-value — plus a synthetic "cheater" to show what a positive case looks like. My Monte Carlo final project, refactored from one long notebook into a testable package.</p>
+      </div>
+      <div class="meta">
+        <span class="yr">2026</span>
+        <span class="st">reproduces · verified</span>
+        <span class="stk">Monte Carlo · Stockfish · statsmodels</span>
+        <a href="https://github.com/NikosBY/chess-cheating-detection">source ↗</a>
+      </div>
     </article>
 
-    <article class="proj">
-      <h3>Eye-tracking: age &amp; viewing time</h3>
-      <p>Does fixation duration depend on a person's age, or on where in the trial a fixation starts, in the NEMO 2023 eye-tracking study? I fit a quadratic age model with a Wald test and cluster the per-participant onset trends. The onset effect reproduces on the current data; the age U-shape from the original paper doesn't — and the repository says so.</p>
-      <div class="meta"><span>2026</span><span class="stack">statsmodels · GLM · scipy</span><a href="https://github.com/NikosBY/eye-tracking-case-study">source ↗</a></div>
+    <article class="row">
+      <span class="num">02</span>
+      <div>
+        <h3><a href="https://github.com/NikosBY/eye-tracking-case-study">Eye-tracking: age &amp; viewing time</a></h3>
+        <p class="desc">Does fixation duration depend on a person's age, or on where in a 10-second trial the fixation starts? A quadratic age model with a Wald test on the NEMO 2023 study, plus per-participant onset trends. The onset effect reproduces on current data; the age U-shape from the original paper doesn't — and the repository says so, with the numbers.</p>
+      </div>
+      <div class="meta">
+        <span class="yr">2025</span>
+        <span class="st">partially reproduces</span>
+        <span class="stk">statsmodels · GLM · Wald test · scipy</span>
+        <a href="https://github.com/NikosBY/eye-tracking-case-study">source ↗</a>
+      </div>
     </article>
 
-    <article class="proj">
-      <h3>World Values Survey: sense of control</h3>
-      <p>How attitudes toward work and leisure relate to sense of control, using World Values Survey Wave 7 across 66 countries. Ordered-probit models, Kruskal–Wallis country comparisons, and a network of countries linked by how similar their work attitudes are — then checked against GDP per capita.</p>
-      <div class="meta"><span>2025</span><span class="stack">ordinal probit · network analysis · modularity</span><a href="https://github.com/NikosBY/world-values-survey">source ↗</a></div>
+    <article class="row">
+      <span class="num">03</span>
+      <div>
+        <h3><a href="https://github.com/NikosBY/world-values-survey">World Values Survey: sense of control</a></h3>
+        <p class="desc">How work and leisure attitudes relate to sense of control across 66 countries in WVS Wave 7: ordered-probit models, Kruskal–Wallis and Dunn's comparisons, and a network of countries linked by how similar their work attitudes are — then checked against GDP per capita. 97k respondents, a few seconds to re-run.</p>
+      </div>
+      <div class="meta">
+        <span class="yr">2025</span>
+        <span class="st">reproduces · 1 caveat</span>
+        <span class="stk">ordinal probit · network analysis · modularity</span>
+        <a href="https://github.com/NikosBY/world-values-survey">source ↗</a>
+      </div>
     </article>
 
-    <article class="proj">
-      <h3>German credit-risk baseline</h3>
-      <p>A clean baseline for the UCI German Credit benchmark, pulled from OpenML: a scikit-learn pipeline that keeps imputation and encoding out of the test set, a class-weighted logistic model, and held-out ROC-AUC, average precision, and Brier. It's the foundation for the calibration and fairness work that comes next.</p>
-      <div class="meta"><span>2026</span><span class="stack">scikit-learn · XGBoost · ROC-AUC · Brier</span><a href="https://github.com/NikosBY/tabular-credit-scoring">source ↗</a></div>
+    <article class="row">
+      <span class="num">04</span>
+      <div>
+        <h3><a href="https://github.com/NikosBY/tabular-credit-scoring">German credit-risk baseline</a></h3>
+        <p class="desc">A clean end-to-end baseline for the UCI German Credit benchmark via OpenML: a scikit-learn pipeline that keeps imputation and encoding out of the test set, a class-weighted logistic model, and held-out ROC-AUC, average precision, and Brier. The foundation for the calibration and fairness work that comes next.</p>
+      </div>
+      <div class="meta">
+        <span class="yr">2026</span>
+        <span class="st">baseline · verified</span>
+        <span class="stk">scikit-learn · XGBoost · ROC-AUC · Brier</span>
+        <a href="https://github.com/NikosBY/tabular-credit-scoring">source ↗</a>
+      </div>
     </article>
 
-    <article class="proj">
-      <h3>Normalizing-flow anomaly detection</h3>
-      <p>A seminar paper on industrial defect detection with normalizing flows — fully-convolutional cross-scale flows (CS-Flow) and DifferNet, benchmarked on MVTec AD. This one is just the paper; there's no code repository behind it.</p>
-      <div class="meta"><span>2025</span><span class="stack">normalizing flows · MVTec AD</span><a href="/MATAD-normalizing-flows-anomaly-detection.pdf">read the paper ↗</a></div>
+    <article class="row">
+      <span class="num">05</span>
+      <div>
+        <h3><a href="/MATAD-normalizing-flows-anomaly-detection.pdf">Normalizing-flow anomaly detection</a></h3>
+        <p class="desc">A seminar paper on industrial defect detection with normalizing flows: fully-convolutional cross-scale flows (CS-Flow) and DifferNet, benchmarked on MVTec AD. This one is the paper only — no code repository behind it.</p>
+      </div>
+      <div class="meta">
+        <span class="yr">2025</span>
+        <span class="st dim">paper only</span>
+        <span class="stk">normalizing flows · MVTec AD</span>
+        <a href="/MATAD-normalizing-flows-anomaly-detection.pdf">read the paper ↗</a>
+      </div>
     </article>
 
-    <article class="proj">
-      <h3>Introductory case studies</h3>
-      <p>Three small statistics projects from an intro course, refactored into one package: a World Happiness Report exploration, an ANOVA of ants on sandwiches, and contingency tables from an aspirin trial. The datasets are committed so everything runs offline; where an original notebook had a sign or a ratio flipped, I note it.</p>
-      <div class="meta"><span>2025</span><span class="stack">ANOVA · contingency tables · Gini / Lorenz</span><a href="https://github.com/NikosBY/intro-case-studies">source ↗</a></div>
+    <article class="row">
+      <span class="num">06</span>
+      <div>
+        <h3><a href="https://github.com/NikosBY/intro-case-studies">Introductory case studies</a></h3>
+        <p class="desc">Three small statistics projects from an intro course in one package: a World Happiness Report exploration, an ANOVA of ants on sandwiches, and contingency tables from a 20,021-person aspirin trial. Datasets committed so everything runs offline; two errors in the original notebooks are flagged and corrected.</p>
+      </div>
+      <div class="meta">
+        <span class="yr">2025</span>
+        <span class="st">reproduces · 2 corrections</span>
+        <span class="stk">ANOVA · Tukey HSD · contingency tables</span>
+        <a href="https://github.com/NikosBY/intro-case-studies">source ↗</a>
+      </div>
     </article>
+
+    <p class="status-note">"Reproduces" means the headline numbers re-run on the current public data. Where a finding doesn't hold up, the repository documents it — that's the point.</p>
   </section>
 
   <section id="progress" aria-label="In progress">
-    <div class="section-head">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
       <h2>In progress</h2>
     </div>
     <p class="lede">Two machine-learning projects I've started and am building in public. The repositories have the scaffold, a test suite, and a README that's honest about what's left.</p>
 
-    <article class="proj">
-      <h3>Road object detection</h3>
-      <p>A vision pipeline for cars, pedestrians, cyclists, and traffic lights — fine-tuned detection on street imagery, exported to ONNX and TensorRT, and served with FastAPI. Training and deployment are still in progress.</p>
-      <div class="meta"><span>in progress</span><span class="stack">PyTorch · YOLOv8 · ONNX · FastAPI</span><a href="https://github.com/NikosBY/cv-object-detection">source ↗</a></div>
+    <article class="row">
+      <span class="num">—</span>
+      <div>
+        <h3><a href="https://github.com/NikosBY/cv-object-detection">Road object detection</a></h3>
+        <p class="desc">A vision pipeline for cars, pedestrians, cyclists, and traffic lights — fine-tuned detection on street imagery, exported to ONNX and TensorRT, served with FastAPI. Training and deployment are still in progress.</p>
+      </div>
+      <div class="meta">
+        <span class="yr">2026</span>
+        <span class="st dim">in progress</span>
+        <span class="stk">PyTorch · YOLOv8 · ONNX · TensorRT · FastAPI</span>
+        <a href="https://github.com/NikosBY/cv-object-detection">source ↗</a>
+      </div>
     </article>
 
-    <article class="proj">
-      <h3>German RAG assistant</h3>
-      <p>A German-language question-answering system that retrieves sources before answering, with a LoRA fine-tune of Qwen2.5-1.5B and real evaluation — retrieval recall, faithfulness, answer relevance — rather than just a demo. The pipeline and the eval are in progress.</p>
-      <div class="meta"><span>in progress</span><span class="stack">RAG · Qdrant · LoRA · RAGAS</span><a href="https://github.com/NikosBY/llm-rag">source ↗</a></div>
+    <article class="row">
+      <span class="num">—</span>
+      <div>
+        <h3><a href="https://github.com/NikosBY/llm-rag">German RAG assistant</a></h3>
+        <p class="desc">A German-language question-answering system that retrieves sources before answering, with a LoRA fine-tune of Qwen2.5-1.5B and real evaluation — retrieval recall, faithfulness, answer relevance — rather than just a demo. Pipeline and eval are in progress.</p>
+      </div>
+      <div class="meta">
+        <span class="yr">2026</span>
+        <span class="st dim">in progress</span>
+        <span class="stk">RAG · Qdrant · LoRA · RAGAS · Gradio</span>
+        <a href="https://github.com/NikosBY/llm-rag">source ↗</a>
+      </div>
     </article>
   </section>
 
   <section id="elsewhere" aria-label="Elsewhere">
-    <div class="section-head">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
       <h2>Elsewhere</h2>
     </div>
-    <p class="lede">The easiest way to reach me is email. Most of this actually lives on GitHub.</p>
+    <p class="lede">Most of this lives on GitHub. The easiest way to reach me is email.</p>
     <ul class="links">
-      <li><span class="label">email</span><a href="mailto:nikosyousef1997@gmail.com">nikosyousef1997@gmail.com</a></li>
-      <li><span class="label">github</span><a href="https://github.com/NikosBY">NikosBY</a><span class="handle">github.com/NikosBY</span></li>
-      <li><span class="label">linkedin</span><a href="https://de.linkedin.com/in/nikos-yousef-806706186">Nikos Yousef</a></li>
-      <li><span class="label">hugging face</span><a href="https://huggingface.co/NikosBY">NikosBY</a></li>
+      <li><span class="label">email</span><a class="name" href="mailto:nikosyousef1997@gmail.com">nikosyousef1997@gmail.com</a><span class="handle"></span></li>
+      <li><span class="label">github</span><a class="name" href="https://github.com/NikosBY">NikosBY</a><span class="handle">github.com/NikosBY</span></li>
+      <li><span class="label">linkedin</span><a class="name" href="https://de.linkedin.com/in/nikos-yousef-806706186">Nikos Yousef</a><span class="handle">de.linkedin.com</span></li>
+      <li><span class="label">hugging face</span><a class="name" href="https://huggingface.co/NikosBY">NikosBY</a><span class="handle">huggingface.co/NikosBY</span></li>
     </ul>
   </section>
 
-  <footer class="colophon">
-    <p>One HTML file and a little hand-written CSS — no framework, no build step, no analytics. If something's broken, the source is on GitHub and the fix is usually small.</p>
-    <p>Last updated 26 December 2026.</p>
-    <p class="sign">— Nikos</p>
-  </footer>
+</main>
 
+<aside class="notes" aria-label="Notes">
+  <div class="note-block">
+    <div class="k">notes</div>
+    <p>I did my M.Sc. in Data Science at TU Dortmund and I'm based in Germany. Most of my work sits in the overlap of machine learning and statistics — problems where being careful with the data matters more than reaching for the fanciest model.</p>
+  </div>
+  <div class="note-block">
+    <div class="k">how i work</div>
+    <ol class="how">
+      <li><span class="n">a</span><span>Every project becomes a small Python package: one module per concern, a CLI, results as plain JSON.</span></li>
+      <li><span class="n">b</span><span>Tests run on committed or synthetic data — no network — and lint plus CI run on every push.</span></li>
+      <li><span class="n">c</span><span>If a number from an original report doesn't reproduce, I say so and work out why.</span></li>
+    </ol>
+  </div>
+  <div class="note-block">
+    <div class="k">index</div>
+    <ul class="index">
+      <li><a href="#projects"><span class="n">01</span> projects</a></li>
+      <li><a href="#progress"><span class="n">02</span> in progress</a></li>
+      <li><a href="#elsewhere"><span class="n">03</span> elsewhere</a></li>
+      <li><a href="#top"><span class="n">↑</span> top</a></li>
+    </ul>
+  </div>
+  <div class="note-block say-hello">
+    <div class="k">say hello</div>
+    <p>If this is your kind of work, I'd like to hear from you.</p>
+    <a href="mailto:nikosyousef1997@gmail.com">nikosyousef1997@gmail.com</a>
+  </div>
+</aside>
 </div>
+
+<footer class="end" id="contact">
+  <div class="sheet">
+    <div class="kicker">04 — contact</div>
+    <h2>Working on something in ML or statistics? <em>Let's talk.</em></h2>
+    <a class="end-mail" href="mailto:nikosyousef1997@gmail.com">nikosyousef1997@gmail.com</a>
+    <div class="end-row">
+      <a href="https://github.com/NikosBY">github.com/NikosBY ↗</a>
+      <a href="https://de.linkedin.com/in/nikos-yousef-806706186">linkedin ↗</a>
+      <a href="https://huggingface.co/NikosBY">huggingface ↗</a>
+    </div>
+    <div class="colophon">
+      <span>one html file · hand-written css · no analytics · source on github</span>
+      <span>last updated 26 dec 2026</span>
+      <span class="sign">— Nikos</span>
+    </div>
+  </div>
+</footer>
+
 </body>
 </html>
